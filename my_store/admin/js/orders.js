@@ -1,33 +1,156 @@
 
 import { supabase } from "./supabase.js";
 
-const ordersContainer = document.getElementById("ordersContainer");
-const refreshOrdersBtn = document.getElementById("refreshOrdersBtn");
-const ordersCount = document.getElementById("ordersCount");
+// Containers
+const pendingContainer =
+    document.getElementById("pendingOrdersContainer");
+
+const processingContainer =
+    document.getElementById("processingOrdersContainer");
+
+const completedContainer =
+    document.getElementById("completedOrdersContainer");
+
+// Counters
+const pendingCount =
+    document.getElementById("pendingCount");
+
+const processingCount =
+    document.getElementById("processingCount");
+
+const completedCount =
+    document.getElementById("completedCount");
+
+const refreshOrdersBtn =
+    document.getElementById("refreshOrdersBtn");
 
 
-// Create order details
+// Status options
+const statusOptions = [
+    { value: "pending", label: "في انتظار التأكيد" },
+    { value: "processing", label: "تم التأكيد - قيد المعالجة" },
+    { value: "completed", label: "مكتمل وتم التسليم" }
+];
+
+
+// Empty list message
+function emptyMessage(container, message) {
+
+    const text = document.createElement("p");
+
+    text.className = "text-gray-400 bg-white p-5 border";
+
+    text.textContent = message;
+
+    container.appendChild(text);
+}
+
+
+// Add order detail
 function addDetail(container, label, value) {
 
-    const paragraph = document.createElement("p");
+    const p = document.createElement("p");
 
-    paragraph.className = "text-sm text-gray-600";
+    p.className = "text-sm text-gray-600";
 
     const strong = document.createElement("strong");
 
-    strong.className = "text-[#243047]";
     strong.textContent = label + ": ";
 
-    paragraph.append(
-        strong,
-        document.createTextNode(
-            value === null || value === undefined || value === ""
-                ? "-"
-                : String(value)
-        )
-    );
+    p.append(strong, document.createTextNode(
+        value === null || value === undefined || value === ""
+            ? "-"
+            : String(value)
+    ));
 
-    container.appendChild(paragraph);
+    container.appendChild(p);
+}
+
+
+// Create status selector
+function createStatusSelector(order) {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = "mt-5 border-t pt-4";
+
+    const label = document.createElement("label");
+
+    label.className = "block font-semibold mb-2";
+
+    label.textContent = "تغيير حالة الطلب";
+
+    const select = document.createElement("select");
+
+    select.className =
+        "w-full sm:w-72 border border-gray-300 bg-white px-4 py-3 outline-none focus:border-amber-500";
+
+    statusOptions.forEach(option => {
+
+        const item = document.createElement("option");
+
+        item.value = option.value;
+
+        item.textContent = option.label;
+
+        select.appendChild(item);
+
+    });
+
+    select.value = order.status || "pending";
+
+    const feedback = document.createElement("p");
+
+    feedback.className = "text-sm mt-2";
+
+
+    select.addEventListener("change", async function() {
+
+        const oldStatus = order.status;
+
+        const newStatus = select.value;
+
+        select.disabled = true;
+
+        feedback.textContent = "جاري تحديث الحالة...";
+
+        try {
+
+            const { error } = await supabase
+                .from("orders")
+                .update({
+                    status: newStatus
+                })
+                .eq("id", order.id);
+
+            if (error) {
+                throw error;
+            }
+
+            // Reload and move order to its new list
+            await loadOrders();
+
+        } catch (error) {
+
+            console.error("Status update error:", error);
+
+            select.value = oldStatus;
+
+            feedback.textContent =
+                "تعذر تحديث الحالة. تحققي من صلاحيات الإدارة.";
+
+            feedback.className = "text-sm mt-2 text-red-600";
+
+            select.disabled = false;
+
+        }
+
+    });
+
+
+    wrapper.append(label, select, feedback);
+
+    return wrapper;
 }
 
 
@@ -39,27 +162,14 @@ function createOrderCard(order) {
     card.className =
         "bg-white border border-gray-200 shadow-md p-6";
 
-    // Header
-    const header = document.createElement("div");
 
-    header.className =
-        "flex flex-wrap justify-between items-center gap-3 mb-5";
+    // Product name
+    const title = document.createElement("h3");
 
-    const productTitle = document.createElement("h2");
+    title.className =
+        "text-xl font-semibold text-[#243047] mb-5";
 
-    productTitle.className =
-        "text-xl font-semibold text-[#243047]";
-
-    productTitle.textContent = order.product_name;
-
-    const status = document.createElement("span");
-
-    status.className =
-        "bg-amber-100 text-amber-700 px-3 py-1 text-sm";
-
-    status.textContent = order.status || "new";
-
-    header.append(productTitle, status);
+    title.textContent = order.product_name;
 
 
     // Details
@@ -68,9 +178,9 @@ function createOrderCard(order) {
     details.className =
         "grid sm:grid-cols-2 gap-4";
 
-    addDetail(details, "Customer Name", order.customer_name);
+    addDetail(details, "Customer", order.customer_name);
 
-    addDetail(details, "Phone Number", order.customer_phone);
+    addDetail(details, "Phone", order.customer_phone);
 
     addDetail(details, "Category", order.category);
 
@@ -98,38 +208,43 @@ function createOrderCard(order) {
         new Date(order.created_at).toLocaleString();
 
 
-    // Phone link
+    // Contact
     const phoneButton = document.createElement("a");
 
     phoneButton.href =
-        "tel:" + encodeURIComponent(order.customer_phone);
+        "tel:" + order.customer_phone;
 
     phoneButton.className =
         "inline-block mt-4 bg-[#243047] hover:bg-[#354563] text-white px-4 py-2 text-sm";
 
-    const phoneIcon = document.createElement("i");
+    phoneButton.innerHTML =
+        '<i class="fa-solid fa-phone mr-2"></i> Contact Customer';
 
-    phoneIcon.className = "fa-solid fa-phone mr-2";
 
-    phoneButton.append(
-        phoneIcon,
-        document.createTextNode("Contact Customer")
+    // Status
+    const statusControl = createStatusSelector(order);
+
+
+    card.append(
+        title,
+        details,
+        date,
+        phoneButton,
+        statusControl
     );
 
-
-    card.append(header, details, date, phoneButton);
-
     return card;
-
 }
 
 
 // Load orders
 async function loadOrders() {
 
-    ordersContainer.textContent = "Loading orders...";
-
     refreshOrdersBtn.disabled = true;
+
+    pendingContainer.textContent = "Loading...";
+    processingContainer.innerHTML = "";
+    completedContainer.innerHTML = "";
 
     try {
 
@@ -157,43 +272,91 @@ async function loadOrders() {
             .select("*")
             .order("created_at", { ascending: false });
 
-
         if (error) {
             throw error;
         }
 
 
-        // Clear old content
-        ordersContainer.innerHTML = "";
+        // Separate orders by status
+        const pending = orders.filter(order =>
+            !order.status || order.status === "pending" || order.status === "new"
+        );
 
-        ordersCount.textContent = orders.length;
+        const processing = orders.filter(order =>
+            order.status === "processing"
+        );
+
+        const completed = orders.filter(order =>
+            order.status === "completed"
+        );
 
 
-        // Empty state
-        if (orders.length === 0) {
+        // Update counters
+        pendingCount.textContent = pending.length;
 
-            ordersContainer.textContent =
-                "No customer orders yet.";
+        processingCount.textContent = processing.length;
 
-            return;
+        completedCount.textContent = completed.length;
+
+
+        // Display pending orders
+        pendingContainer.innerHTML = "";
+
+        if (pending.length === 0) {
+            emptyMessage(
+                pendingContainer,
+                "لا توجد طلبات في انتظار التأكيد."
+            );
         }
 
+        pending.forEach(order => {
 
-        // Display all orders
-        orders.forEach(order => {
+            pendingContainer.appendChild(
+                createOrderCard(order)
+            );
 
-            const card = createOrderCard(order);
+        });
 
-            ordersContainer.appendChild(card);
+
+        // Display processing orders
+        if (processing.length === 0) {
+            emptyMessage(
+                processingContainer,
+                "لا توجد طلبات قيد المعالجة."
+            );
+        }
+
+        processing.forEach(order => {
+
+            processingContainer.appendChild(
+                createOrderCard(order)
+            );
+
+        });
+
+
+        // Display completed orders
+        if (completed.length === 0) {
+            emptyMessage(
+                completedContainer,
+                "لا توجد طلبات مكتملة حالياً."
+            );
+        }
+
+        completed.forEach(order => {
+
+            completedContainer.appendChild(
+                createOrderCard(order)
+            );
 
         });
 
 
     } catch (error) {
 
-        console.error("Loading orders error:", error);
+        console.error("Orders loading error:", error);
 
-        ordersContainer.textContent =
+        pendingContainer.textContent =
             "Could not load orders: " + error.message;
 
     } finally {
@@ -205,7 +368,7 @@ async function loadOrders() {
 }
 
 
-// Refresh
+// Refresh button
 refreshOrdersBtn.addEventListener("click", loadOrders);
 
 

@@ -11,7 +11,41 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
+<style>
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #orderReceipt,
+    #orderReceipt * {
+        visibility: visible !important;
+    }
+
+    #orderReceipt {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    #receiptActions {
+        display: none !important;
+    }
+}
+</style>
+        </head>
 
 <body class="bg-[#faf8f5] text-[#243047]">
 
@@ -90,18 +124,15 @@
         <li class="hover:text-sky-500 cursor-pointer">
             <a href="contact.html">Contact</a>
         </li>
-
+  <li>
+    <a href="track-order.html">
+        Track My Order
+    </a>
+</li>
     </ul>
 
 
-    <!-- Login Button -->
-    <button
-        type="button"
-        class="border-2 py-2 px-4 sm:px-8 rounded-full font-semibold text-amber-500 border-white hover:bg-amber-500 hover:text-white hover:border-amber-500 transition hidden sm:block">
-
-        Login
-
-    </button>
+    
 
 
     <!-- Mobile Menu Button -->
@@ -172,12 +203,11 @@
                 </a>
             </li>
 
-            <li class="sm:hidden pt-3 border-t border-gray-600">
-                <a href="admin/index.html" class="block">
-                    Login
-                </a>
-            </li>
-
+              <li>
+    <a href="track-order.html">
+        Track My Order
+    </a>
+</li>
         </ul>
 
     </div>
@@ -406,6 +436,155 @@ mobileMenu.querySelectorAll("a").forEach(link => {
     </div>
 
 </main>
+
+<!-- Order Receipt -->
+<section id="orderReceipt"
+         class="hidden max-w-xl mx-auto my-12 bg-white border border-gray-200 shadow-lg p-8">
+
+    <!-- Receipt Header -->
+    <div class="text-center border-b pb-6">
+
+        <h2 class="text-3xl font-serif font-bold tracking-widest text-amber-600">
+            Velouria
+        </h2>
+
+        <p class="text-xs tracking-[5px] mt-2">
+            DZ
+        </p>
+
+        <h3 class="text-xl font-semibold mt-6">
+            REÇU DE COMMANDE
+        </h3>
+
+        <p class="text-sm text-gray-500 mt-2">
+            Order Confirmation
+        </p>
+
+    </div>
+
+
+    <!-- Order Number -->
+    <div class="text-center py-6 border-b">
+
+        <p class="text-gray-500 text-sm">
+            Order Number
+        </p>
+
+        <p id="receiptOrderNumber"
+           class="text-2xl font-bold text-amber-600 mt-2">
+        </p>
+
+        <span class="inline-block mt-3 bg-amber-100 text-amber-700 px-4 py-2 text-sm">
+            En attente de confirmation
+        </span>
+
+    </div>
+
+
+    <!-- Customer Information -->
+    <div class="py-6 border-b space-y-3">
+
+        <h4 class="font-semibold text-lg mb-4">
+            Customer Information
+        </h4>
+
+        <p>
+            <strong>Customer:</strong>
+            <span id="receiptCustomerName"></span>
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            <span id="receiptCustomerPhone"></span>
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            <span id="receiptDate"></span>
+        </p>
+
+    </div>
+
+
+    <!-- Product Information -->
+    <div class="py-6 border-b space-y-3">
+
+        <h4 class="font-semibold text-lg mb-4">
+            Product Details
+        </h4>
+
+        <p>
+            <strong>Product:</strong>
+            <span id="receiptProductName"></span>
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            <span id="receiptCategory"></span>
+        </p>
+
+        <p>
+            <strong>Unit Price:</strong>
+            <span id="receiptUnitPrice"></span>
+        </p>
+
+        <p>
+            <strong>Quantity:</strong>
+            <span id="receiptQuantity"></span>
+        </p>
+
+    </div>
+
+
+    <!-- Total -->
+    <div class="flex justify-between items-center py-6">
+
+        <span class="font-semibold text-lg">
+            TOTAL
+        </span>
+
+        <span id="receiptTotal"
+              class="text-2xl font-bold text-amber-600">
+        </span>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="text-center border-t pt-6">
+
+        <p class="font-serif text-lg text-amber-600">
+            Thank you for choosing Velouria!
+        </p>
+
+        <p class="text-xs text-gray-500 mt-2">
+            This is an order receipt, not a payment receipt.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Download Receipt Button -->
+<div id="receiptActions" class="hidden text-center mb-12">
+
+    <button
+        id="downloadReceiptBtn"
+        type="button"
+        class="bg-[#243047] hover:bg-[#354563] text-white px-6 py-3">
+
+        <i class="fa-solid fa-file-pdf mr-2"></i>
+        Download Receipt PDF
+
+    </button>
+<a href="track-order.html"
+   class="inline-block bg-amber-500 text-white px-5 py-3">
+
+    Track My Order
+
+</a>
+</div>
 
 
     <script type="module" src="js/product.js"></script>

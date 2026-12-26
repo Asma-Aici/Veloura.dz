@@ -24,14 +24,26 @@ const facebookBtn = document.getElementById("facebookBtn");
 // Feedback
 const orderFeedback = document.getElementById("orderFeedback");
 
+const orderReceipt = document.getElementById("orderReceipt");
+const receiptActions = document.getElementById("receiptActions");
+const downloadReceiptBtn = document.getElementById("downloadReceiptBtn");
+
+
 // Contact links
 const instagramURL = "https://ig.me/m/veloura.dz10";
 const facebookURL = "https://m.me/amla.aml.716";
 
 // Current product
 let currentProduct = null;
+// Generate unique order number
+function generateOrderNumber() {
 
+    const randomPart = crypto.randomUUID()
+        .replace(/-/g, "")
+        .toUpperCase();
 
+    return `VL-${randomPart}`;
+}
 // Display feedback
 function showFeedback(message, color = "green") {
 
@@ -309,10 +321,13 @@ websiteOrderBtn.addEventListener("click", async function () {
     websiteOrderBtn.textContent = "Sending Order...";
 
     try {
+const orderNumber = generateOrderNumber();
 
         const { error } = await supabase
             .from("orders")
             .insert({
+                        order_number: orderNumber,
+
                 product_id: String(currentProduct.id),
                 product_name: currentProduct.name,
                 category: currentProduct.category,
@@ -329,9 +344,57 @@ websiteOrderBtn.addEventListener("click", async function () {
         if (error) throw error;
 
         showFeedback(
-            "Your order has been received successfully!"
-        );
+`Your order has been received successfully! Order number: ${orderNumber}`        );
+// Fill receipt information
+const unitPrice = Number(currentProduct.price);
 
+const hasPrice =
+    currentProduct.price !== null &&
+    currentProduct.price !== "" &&
+    Number.isFinite(unitPrice);
+
+const total = hasPrice
+    ? unitPrice * quantity
+    : null;
+
+document.getElementById("receiptOrderNumber").textContent =
+    orderNumber;
+
+document.getElementById("receiptCustomerName").textContent =
+    customerName;
+
+document.getElementById("receiptCustomerPhone").textContent =
+    customerPhone;
+
+document.getElementById("receiptDate").textContent =
+    new Date().toLocaleString("fr-DZ");
+
+document.getElementById("receiptProductName").textContent =
+    currentProduct.name;
+
+document.getElementById("receiptCategory").textContent =
+    currentProduct.category;
+
+document.getElementById("receiptUnitPrice").textContent =
+    hasPrice ? `${unitPrice} DA` : "Price on request";
+
+document.getElementById("receiptQuantity").textContent =
+    quantity;
+
+document.getElementById("receiptTotal").textContent =
+    total !== null
+        ? `${total.toLocaleString("fr-DZ")} DA`
+        : "Price on request";
+
+// Show receipt
+orderReceipt.classList.remove("hidden");
+receiptActions.classList.remove("hidden");
+
+// Scroll to receipt
+orderReceipt.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
         orderForm.reset();
         productQuantityInput.value = "1";
 
@@ -353,6 +416,12 @@ websiteOrderBtn.addEventListener("click", async function () {
 
     }
 
+});
+
+
+// Download / Print receipt
+downloadReceiptBtn.addEventListener("click", function() {
+    window.print();
 });
 
 // Start loading product

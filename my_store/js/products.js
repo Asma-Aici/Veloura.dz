@@ -38,7 +38,7 @@ async function loadProducts() {
         const image = document.createElement("img");
         image.src = product.image_url;
         image.alt = product.name;
-        image.className = "h-32 w-full object-cover rounded-t-xl";
+        image.className = "h-80 w-full object-cover rounded-t-xl";
 
         const content = document.createElement("div");
         content.className = "p-4 flex flex-col gap-3";
@@ -49,11 +49,23 @@ async function loadProducts() {
         title.className = "text-lg font-semibold text-[#243047]";
         title.textContent = product.name;
 
-        const description = document.createElement("p");
-        description.className = "text-gray-600 text-sm";
-        description.textContent = product.description || "";
+       const description = document.createElement("p");
+description.className = "text-gray-600 text-sm";
+description.textContent = product.description || "";
 
-        info.append(title, description);
+// Product Price
+const price = document.createElement("p");
+
+price.className = "text-amber-600 font-semibold text-base";
+
+price.textContent =
+    product.price !== null &&
+    product.price !== undefined &&
+    product.price !== ""
+        ? `${product.price} DA`
+        : "Price on request";
+
+info.append(title, description, price);
 
         const footer = document.createElement("div");
         footer.className = "flex justify-between items-center";

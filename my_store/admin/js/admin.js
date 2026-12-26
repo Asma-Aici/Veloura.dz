@@ -188,7 +188,7 @@ async function loadAdminProducts() {
 
         card.innerHTML = `
             <img src="${product.image_url}"
-                 class="h-32 w-full object-cover">
+                 class="h-60 w-full object-cover">
 
             <div class="p-4">
                 <h3 class="font-semibold text-[#243047]">

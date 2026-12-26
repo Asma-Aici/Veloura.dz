@@ -33,58 +33,97 @@
 
 
     <!-- Main -->
-    <main class="max-w-6xl mx-auto px-6 py-12">
+    
+<main class="max-w-6xl mx-auto px-6 py-12">
 
-        <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+    <div class="flex justify-between items-center flex-wrap gap-4 mb-10">
 
-            <div>
-                <h1 class="text-3xl font-semibold">
-                    Customer Orders
-                </h1>
+        <div>
+            <h1 class="text-3xl font-semibold">
+                Customer Orders
+            </h1>
 
-                <p class="text-gray-500 mt-2">
-                    Manage and view your customer orders.
-                </p>
-            </div>
-
-            <button
-                id="refreshOrdersBtn"
-                type="button"
-                class="bg-amber-500 hover:bg-amber-600 text-white px-5 py-3">
-
-                <i class="fa-solid fa-rotate mr-2"></i>
-                Refresh Orders
-
-            </button>
-
+            <p class="text-gray-500 mt-2">
+                Manage and track your customer orders.
+            </p>
         </div>
 
+        <button
+            id="refreshOrdersBtn"
+            class="bg-amber-500 hover:bg-amber-600 text-white px-5 py-3">
+            <i class="fa-solid fa-rotate mr-2"></i>
+            Refresh
+        </button>
 
-        <!-- Orders Count -->
-        <div class="bg-white shadow-sm border border-gray-200 p-5 mb-6">
+    </div>
 
-            <p class="text-gray-500 text-sm">
-                Total Orders
-            </p>
 
-            <p id="ordersCount"
-               class="text-3xl font-semibold text-amber-600 mt-2">
+    <!-- Pending Orders -->
+    <section class="mb-12">
+
+        <div class="flex items-center gap-3 mb-5">
+
+            <h2 class="text-xl font-semibold">
+                Orders Waiting for Confirmation
+            </h2>
+
+            <span id="pendingCount"
+                  class="bg-amber-100 text-amber-700 px-3 py-1 text-sm">
                 0
-            </p>
+            </span>
 
         </div>
 
+        <div id="pendingOrdersContainer" class="space-y-5">
+        </div>
 
-        <!-- Orders Container -->
-        <div id="ordersContainer" class="space-y-5">
+    </section>
 
-            <p class="text-gray-500">
-                Loading orders...
-            </p>
+
+    <!-- Processing Orders -->
+    <section class="mb-12">
+
+        <div class="flex items-center gap-3 mb-5">
+
+            <h2 class="text-xl font-semibold">
+                Orders in Progress
+            </h2>
+
+            <span id="processingCount"
+                  class="bg-blue-100 text-blue-700 px-3 py-1 text-sm">
+                0
+            </span>
 
         </div>
 
-    </main>
+        <div id="processingOrdersContainer" class="space-y-5">
+        </div>
+
+    </section>
+
+
+    <!-- Completed Orders -->
+    <section class="mb-12">
+
+        <div class="flex items-center gap-3 mb-5">
+
+            <h2 class="text-xl font-semibold">
+                Completed & Delivered Orders
+            </h2>
+
+            <span id="completedCount"
+                  class="bg-green-100 text-green-700 px-3 py-1 text-sm">
+                0
+            </span>
+
+        </div>
+
+        <div id="completedOrdersContainer" class="space-y-5">
+        </div>
+
+    </section>
+
+</main>
 
 
     <script type="module" src="js/orders.js"></script>

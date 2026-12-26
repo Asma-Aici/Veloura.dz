@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+<link rel="stylesheet" href="../../dist/output.css">
+     <title>Document</title>
+  </head>
+
+<body class="bg-[#faf8f6] text-gray-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-[#D21067] to-[#32031D] text-white px-6 py-5 flex justify-between items-center">
+
+    <div>
+      <h1 class="text-2xl font-serif font-bold tracking-widest text-amber-500">
+        Velouria
+      </h1>
+      <p class="text-xs tracking-[4px]">ADMIN PANEL</p>
+    </div>
+
+    <a href="../index.html"
+       class="border border-amber-500 text-amber-500 px-4 py-2 rounded-full text-sm">
+      View Website
+    </a>
+
+  </header>
+<div id="loginSection" class="min-h-screen flex items-center justify-center bg-gray-50">
+
+    <div class="bg-white p-8 shadow-lg w-full max-w-md border">
+
+        <h2 class="text-2xl font-serif text-center text-gray-800 mb-2">
+            Velouria DZ
+        </h2>
+
+        <p class="text-center text-gray-500 mb-6">
+            Admin Login
+        </p>
+
+        <input
+            type="email"
+            id="adminEmail"
+            placeholder="Email"
+            class="w-full border p-3 mb-4 outline-none"
+        >
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Password"
+            class="w-full border p-3 mb-4 outline-none"
+        >
+
+        <button
+            id="loginBtn"
+            class="w-full bg-gray-900 text-white py-3 hover:bg-amber-700"
+        >
+            Login
+        </button>
+
+        <p id="loginMessage" class="text-center mt-4 text-sm"></p>
+
+    </div>
+</div>
+<div id="dashboardSection" class="hidden">
+
+    <!-- حطي هنا محتوى Dashboard كامل -->
+
+ <!-- Main Content -->
+
+  <main class="p-6 md:p-10">
+<button id="logoutBtn"
+    class="bg-red-600 text-white px-3 py-2 rounded-lg">
+    Logout
+</button>
+    <div class="mb-8">
+      <h2 class="text-3xl font-semibold text-[#243047]">
+        Dashboard
+      </h2>
+      <a href="orders.html"
+   class="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white px-5 py-3">
+
+    <i class="fa-solid fa-box-open mr-2"></i>
+    Customer Orders
+
+</a>
+      <p class="text-gray-500 mt-2">
+        Manage your products and collections.
+      </p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <i class="fa-solid fa-box text-amber-500 text-2xl"></i>
+        <h3 class="text-gray-500 mt-3">Total Products</h3>
+        <p class="text-3xl font-bold text-[#243047]">0</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <i class="fa-solid fa-layer-group text-amber-500 text-2xl"></i>
+        <h3 class="text-gray-500 mt-3">Collections</h3>
+        <p class="text-3xl font-bold text-[#243047]">4</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <i class="fa-solid fa-plus-circle text-amber-500 text-2xl"></i>
+        <h3 class="text-gray-500 mt-3">Add New Product</h3>
+        <p class="text-sm text-gray-500 mt-2">
+          Add products to your website.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Add Product -->
+    <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+
+      <h2 class="text-xl font-semibold text-[#243047] mb-2">
+        Add New Product
+      </h2>
+
+      <p class="text-gray-500 text-sm mb-6">
+        Fill in the product information below.
+      </p>
+
+      <form class="flex flex-col gap-5">
+
+        <!-- Product Name -->
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Product Name</label>
+          <input id="productName" type="text"
+            placeholder="Enter product name"
+            class="border border-gray-300 rounded-lg p-3 outline-none focus:border-amber-500">
+        </div>
+
+        <!-- Category -->
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Product Category</label>
+
+          <select id="productCategory"  class="border border-gray-300 rounded-lg p-3 outline-none focus:border-amber-500">
+            <option value="">Choose a category</option>
+            <option value="accessories">Accessories</option>
+            <option value="flowers">Flowers</option>
+            <option value="wedding">Wedding Favors</option>
+            <option value="prints">Wedding Stationery & Prints</option>
+          </select>
+        </div>
+
+        <!-- Price -->
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Price (DA)</label>
+          <input id="productPrice"  type="number"
+            placeholder="Enter product price"
+            class="border border-gray-300 rounded-lg p-3 outline-none focus:border-amber-500">
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Product Description</label>
+          <textarea id="productDescription" rows="4"
+            placeholder="Write a short description..."
+            class="border border-gray-300 rounded-lg p-3 outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <!-- Image -->
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Product Image</label>
+          <input id="productImage" type="file" accept="image/*"
+            class="border border-gray-300 rounded-lg p-3">
+        </div>
+
+        <!-- Button -->
+        <button id="addProductBtn" type="button"
+          class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-lg transition">
+          <i class="fa-solid fa-plus mr-2"></i>
+          Add Product
+        </button>
+
+      </form>
+      <!-- Edit Product Form -->
+<div id="editProductForm"
+     class="hidden bg-white shadow-lg rounded-xl p-6 mt-8">
+
+    <h2 class="text-xl font-semibold text-[#243047] mb-6">
+        Edit Product
+    </h2>
+
+    <form id="updateProductForm" class="space-y-4">
+
+        <input type="hidden" id="editProductId">
+
+        <div>
+            <label class="block mb-2">Product Name</label>
+            <input type="text" id="editName"
+                   class="w-full border p-3 rounded-lg" required>
+        </div>
+
+        <div>
+            <label class="block mb-2">Category</label>
+            <select id="editCategory"
+                    class="w-full border p-3 rounded-lg" required>
+                <option value="accessories">Accessories</option>
+                <option value="flowers">Flowers</option>
+                <option value="wedding">Wedding</option>
+                <option value="prints">Prints</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block mb-2">Price (DA)</label>
+            <input type="number" id="editPrice"
+                   class="w-full border p-3 rounded-lg">
+        </div>
+
+        <div>
+            <label class="block mb-2">Description</label>
+            <textarea id="editDescription"
+                      class="w-full border p-3 rounded-lg"
+                      rows="4"></textarea>
+        </div>
+
+        <div class="flex gap-3">
+            <button type="submit"
+                    class="bg-amber-500 text-white px-6 py-3 rounded-lg">
+                Save Changes
+            </button>
+
+            <button type="button" id="cancelEdit"
+                    class="bg-gray-200 px-6 py-3 rounded-lg">
+                Cancel
+            </button>
+        </div>
+
+    </form>
+</div>
+      <hr class="my-8">
+
+<h2 class="text-xl font-semibold text-[#243047] mb-5">
+    Manage Products
+</h2>
+
+<div id="adminProductsContainer"
+     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+</div>
+    </div>
+</div>
+ 
+
+  </main>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
